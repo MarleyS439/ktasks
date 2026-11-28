@@ -34,6 +34,7 @@ public:                                                                         
     KTASKS_SETTING(qlonglong, defaultListId, setDefaultListId, "General", 0)
     KTASKS_SETTING(int, defaultReminder, setDefaultReminder, "General", -1) // minutes before due; -1 none
     KTASKS_SETTING(int, sidebarWidth, setSidebarWidth, "General", 240)
+    KTASKS_SETTING(int, detailsPaneWidth, setDetailsPaneWidth, "General", 480)
     // Profile
     KTASKS_SETTING(QString, profileName, setProfileName, "Profile", QString())
     KTASKS_SETTING(QString, profileEmail, setProfileEmail, "Profile", QString())

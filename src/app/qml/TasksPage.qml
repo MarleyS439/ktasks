@@ -12,6 +12,17 @@ Item {
     property var currentTaskId: 0
     /** True when there is room for the details next to the list. */
     property bool showDetailsPane: false
+
+    // --- Resizable details pane (mirrors the main sidebar's drag handle) ---
+    readonly property int detailsMinWidth: Kirigami.Units.gridUnit * 16
+    readonly property int detailsMaxWidth: Math.max(detailsMinWidth + Kirigami.Units.gridUnit * 2,
+                                                    Math.min(Kirigami.Units.gridUnit * 52, Math.round(page.width * 0.72)))
+    // Live width while dragging the handle; < 0 means "follow the saved setting".
+    property real detailsDragWidth: -1
+    readonly property int detailsPaneWidth: {
+        const base = detailsDragWidth >= 0 ? detailsDragWidth : App.settings.detailsPaneWidth;
+        return Math.max(detailsMinWidth, Math.min(detailsMaxWidth, Math.round(base)));
+    }
     /** Dolphin-style multi-selection (Ctrl / Shift + click). */
     property var selectedIds: []
     property int selectionAnchorRow: -1
@@ -398,9 +409,67 @@ Item {
             }
         }
 
-        Kirigami.Separator {
-            Layout.fillHeight: true
+        // Draggable divider: lets the user widen or narrow the details pane.
+        Item {
+            id: detailsHandle
             visible: details.visible
+            Layout.fillHeight: true
+            Layout.preferredWidth: Math.max(2, Kirigami.Units.smallSpacing)
+            z: 1
+
+            Kirigami.Separator {
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                width: 1
+            }
+            Rectangle {
+                anchors.fill: parent
+                color: Kirigami.Theme.highlightColor
+                opacity: detailsResizeArea.containsMouse || detailsResizeArea.pressed ? 0.4 : 0
+                Behavior on opacity { NumberAnimation { duration: 80 } }
+            }
+            MouseArea {
+                id: detailsResizeArea
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.SplitHCursor
+                property real startGlobalX: 0
+                property int startWidth: 0
+                onPressed: mouse => {
+                    startGlobalX = mapToGlobal(mouse.x, mouse.y).x;
+                    startWidth = page.detailsPaneWidth;
+                    page.detailsDragWidth = startWidth;
+                }
+                onPositionChanged: mouse => {
+                    if (!pressed) {
+                        return;
+                    }
+                    const gx = mapToGlobal(mouse.x, mouse.y).x;
+                    const dx = gx - startGlobalX;
+                    // The pane sits on the trailing edge, so dragging toward the list widens it.
+                    const grow = Qt.application.layoutDirection === Qt.RightToLeft ? dx : -dx;
+                    page.detailsDragWidth = Math.max(page.detailsMinWidth,
+                                                     Math.min(page.detailsMaxWidth, Math.round(startWidth + grow)));
+                }
+                // Commit to settings once, on release, to avoid writing to disk on every pixel.
+                onReleased: {
+                    if (page.detailsDragWidth >= 0) {
+                        App.settings.detailsPaneWidth = page.detailsPaneWidth;
+                        page.detailsDragWidth = -1;
+                    }
+                }
+                onCanceled: {
+                    if (page.detailsDragWidth >= 0) {
+                        App.settings.detailsPaneWidth = page.detailsPaneWidth;
+                        page.detailsDragWidth = -1;
+                    }
+                }
+                onDoubleClicked: {
+                    App.settings.detailsPaneWidth = 480;
+                    page.detailsDragWidth = -1;
+                }
+            }
         }
 
         Loader {
@@ -408,7 +477,9 @@ Item {
             active: page.showDetailsPane && page.currentTaskId > 0
             visible: active
             Layout.fillHeight: true
-            Layout.preferredWidth: Math.min(Kirigami.Units.gridUnit * 30, page.width * 0.48)
+            Layout.preferredWidth: page.detailsPaneWidth
+            Layout.minimumWidth: page.detailsMinWidth
+            Layout.maximumWidth: page.detailsMaxWidth
             sourceComponent: TaskDetails {
                 taskId: page.currentTaskId
                 onCloseRequested: page.taskActivated(0)
