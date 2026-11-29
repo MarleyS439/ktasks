@@ -119,7 +119,10 @@ Application::Application(Database *db, QObject *parent)
     connect(m_notifier, &Notifier::fallbackMessage, this, &Application::showFallbackMessage);
 
     setupActions();
-    setupGlobalShortcut();
+    // The "Add a Task from Anywhere" global shortcut is declared in the
+    // .desktop file (X-KDE-Shortcuts=Meta+Alt+N on its QuickAdd action) and
+    // handled by KDE's global-shortcuts daemon, so there is nothing to register
+    // from the running process.
     setupTray();
     updateBadge();
 }
@@ -243,41 +246,16 @@ void Application::trigger(const QString &actionName)
     }
 }
 
-void Application::setupGlobalShortcut()
-{
-    m_globalQuickAdd = new QAction(i18nc("@action global shortcut", "Add a Task from Anywhere"), this);
-    m_globalQuickAdd->setObjectName(QStringLiteral("quick_add_global"));
-    m_globalQuickAdd->setProperty("componentName", kDesktopId + QStringLiteral(".desktop"));
-    m_globalQuickAdd->setProperty("componentDisplayName", i18n("KTasks"));
-    connect(m_globalQuickAdd, &QAction::triggered, this, [this] {
-        Q_EMIT quickAddWindowRequested();
-    });
-#ifdef KTASKS_HAVE_GLOBALACCEL
-    const QKeySequence defaultSeq(Qt::META | Qt::ALT | Qt::Key_N);
-    // Avoid conflict if the desktop action "QuickAdd" (X-KDE-Shortcuts) already owns Meta+Alt+N.
-    const auto desktopKeys = KGlobalAccel::self()->globalShortcut(kDesktopId + QStringLiteral(".desktop"), QStringLiteral("QuickAdd"));
-    if (desktopKeys.isEmpty()) {
-        KGlobalAccel::self()->setDefaultShortcut(m_globalQuickAdd, {defaultSeq});
-        KGlobalAccel::self()->setShortcut(m_globalQuickAdd, {defaultSeq});
-    } else {
-        KGlobalAccel::self()->setDefaultShortcut(m_globalQuickAdd, {});
-        KGlobalAccel::self()->setShortcut(m_globalQuickAdd, {});
-    }
-    connect(KGlobalAccel::self(), &KGlobalAccel::globalShortcutChanged, this, [this](QAction *a) {
-        if (a == m_globalQuickAdd) {
-            Q_EMIT shortcutsChanged();
-        }
-    });
-#endif
-}
-
 QString Application::globalShortcut() const
 {
 #ifdef KTASKS_HAVE_GLOBALACCEL
-    const auto keys = KGlobalAccel::self()->shortcut(m_globalQuickAdd);
-    if (!keys.isEmpty()) {
-        return keys.first().toString(QKeySequence::NativeText);
-    }
+    // The shortcut lives entirely in the installed .desktop file's
+    // [Desktop Action QuickAdd] (X-KDE-Shortcuts=Meta+Alt+N). KDE's global
+    // shortcuts daemon imports it and launches "ktasks --quick-add" on press;
+    // the running instance then opens the quick-entry window. Registering a
+    // second, process-side QAction under the same component id used to race the
+    // desktop action for Meta+Alt+N, leaving a stale or doubled binding; we now
+    // only read the desktop action back so Settings can show the current key.
     const auto desktopKeys = KGlobalAccel::self()->globalShortcut(kDesktopId + QStringLiteral(".desktop"), QStringLiteral("QuickAdd"));
     return desktopKeys.isEmpty() ? QString() : desktopKeys.first().toString(QKeySequence::NativeText);
 #else

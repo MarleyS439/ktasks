@@ -39,6 +39,11 @@
     <binary>ktasks</binary>
   </provides>
   <releases>
+    <release version="1.1.4" date="2026-11-28">
+      <description>
+        <p>Fix the "Add a Task from Anywhere" global shortcut (Meta+Alt+N): it is now owned solely by the application's desktop action, so it can no longer be left pointing at a stale, removed install path or doubly bound. The Flatpak build can also talk to KDE's global-shortcuts service again, so the shortcut and its Settings status work inside the sandbox.</p>
+      </description>
+    </release>
     <release version="1.1.3" date="2026-11-28">
       <description>
         <p>The task details pane can now be resized by dragging its divider, like the sidebar. Double-click the divider to reset it; the chosen width is remembered.</p>

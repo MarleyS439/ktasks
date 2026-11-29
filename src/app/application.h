@@ -286,7 +286,6 @@ private:
     void showFallbackMessage(const QString &title, const QString &text, qlonglong taskId, const QString &view, bool warning);
     QSystemTrayIcon *messageTrayIcon();
     void updateBadge();
-    void setupGlobalShortcut();
     bool editTask(qlonglong id, const QString &what, const std::function<void(KTasks::Task &)> &fn);
     QString describeRecurrence(const QString &rrule) const;
     static QString describeAlarm(const KTasks::Alarm &a);
@@ -311,7 +310,6 @@ private:
     QSoundEffect *m_completionSound = nullptr; // created on first use
     qlonglong m_fallbackTaskId = 0;
     QString m_fallbackView;
-    QAction *m_globalQuickAdd = nullptr;
     QPointer<QWindow> m_window;
     mutable QHash<quint64, QColor> m_chipColorCache;
     int m_revision = 0;
