@@ -39,6 +39,11 @@
     <binary>ktasks</binary>
   </provides>
   <releases>
+    <release version="1.1.5" date="2026-12-03">
+      <description>
+        <p>KTasks is now a desktop-only application for Linux and Windows: the experimental Android version was discontinued and its code removed. Nothing changes on the desktop, and tasks synchronized with Nextcloud remain available on phones through apps such as Tasks.org and DAVx5.</p>
+      </description>
+    </release>
     <release version="1.1.4" date="2026-11-28">
       <description>
         <p>Fix the "Add a Task from Anywhere" global shortcut (Meta+Alt+N): it is now owned solely by the application's desktop action, so it can no longer be left pointing at a stale, removed install path or doubly bound. The Flatpak build can also talk to KDE's global-shortcuts service again, so the shortcut and its Settings status work inside the sandbox.</p>

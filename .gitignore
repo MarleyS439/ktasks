@@ -2,8 +2,8 @@ build/
 build-flatpak/
 *.mo
 *.flatpak
-packaging/pkg/
-packaging/src/
+packaging/arch/pkg/
+packaging/arch/src/
 *.pkg.tar.*
 *.tar.gz
 *.tar.zst

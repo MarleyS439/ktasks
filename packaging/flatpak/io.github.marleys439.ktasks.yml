@@ -43,11 +43,11 @@ modules:
       - -DCMAKE_DISABLE_FIND_PACKAGE_KPim6Akonadi=TRUE
     sources:
       - type: dir
-        path: ..
+        path: ../..
         skip:
           - .git
           - build
           - build-flatpak
           - repo
-          - packaging/pkg
-          - packaging/src
+          - packaging/arch/pkg
+          - packaging/arch/src

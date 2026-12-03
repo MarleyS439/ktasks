@@ -13,11 +13,9 @@
 #include <QLocale>
 #include <QPainter>
 #include <QPdfWriter>
-#ifdef KTASKS_HAVE_PRINTER
 #include <QPrintDialog>
 #include <QPrintPreviewDialog>
 #include <QPrinter>
-#endif
 #include <QTextDocument>
 #include <algorithm>
 
@@ -692,11 +690,6 @@ bool PdfExporter::exportPdf(const QUrl &fileUrl, const QVariantMap &options)
 
 bool PdfExporter::print(const QVariantMap &options)
 {
-#ifndef KTASKS_HAVE_PRINTER
-    Q_UNUSED(options)
-    Q_EMIT message(i18n("Printing is not available on this device; export a PDF instead."), true);
-    return false;
-#else
     QPrinter printer(QPrinter::HighResolution);
     printer.setPageSize(QPageSize(QPageSize::A4));
     printer.setPageMargins(QMarginsF(14, 14, 14, 14), QPageLayout::Millimeter);
@@ -708,15 +701,10 @@ bool PdfExporter::print(const QVariantMap &options)
     const QString scope = options.value(QStringLiteral("scope"), QStringLiteral("today")).toString();
     renderToDevice(printer, buildHtml(options), viewDisplayTitle(scope, m_taskModel, m_store));
     return true;
-#endif
 }
 
 void PdfExporter::printPreview(const QVariantMap &options)
 {
-#ifndef KTASKS_HAVE_PRINTER
-    Q_UNUSED(options)
-    Q_EMIT message(i18n("Printing is not available on this device; export a PDF instead."), true);
-#else
     QPrinter printer(QPrinter::HighResolution);
     printer.setPageSize(QPageSize(QPageSize::A4));
     printer.setPageMargins(QMarginsF(14, 14, 14, 14), QPageLayout::Millimeter);
@@ -730,5 +718,4 @@ void PdfExporter::printPreview(const QVariantMap &options)
         renderToDevice(*p, html, headerTitle);
     });
     dlg.exec();
-#endif
 }

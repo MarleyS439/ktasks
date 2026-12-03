@@ -532,8 +532,8 @@ void Notifier::sendTestNotification()
 
 bool Notifier::hasNativeBackend()
 {
-#if defined(KTASKS_HAVE_DBUS) || defined(Q_OS_ANDROID)
-    // Linux (D-Bus notification server) and Android (system notifications).
+#ifdef KTASKS_HAVE_DBUS
+    // The D-Bus notification server.
     return true;
 #else
     return false;

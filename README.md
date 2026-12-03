@@ -65,14 +65,14 @@
   - Credentials are stored securely in the desktop keyring via **QtKeychain** (`KWallet` / `Secret Service`), and authentication supports **Nextcloud Login Flow v2**.
 - **KDE & Desktop Compatibility:**
   - Requires **Qt >= 6.6**, **KDE Frameworks >= 6.5**, and **Kirigami Addons >= 1.4**.
-  - Works on **Wayland** and **X11**. Built natively for **KDE Plasma 6** (`org.kde.desktop` style and `Breeze` icons), and portable to other Linux desktops via Flatpak (`packaging/io.github.marleys439.ktasks.yml`) using `org.kde.Platform//6.10`.
+  - Works on **Wayland** and **X11**. Built natively for **KDE Plasma 6** (`org.kde.desktop` style and `Breeze` icons), and portable to other Linux desktops via Flatpak (`packaging/flatpak/io.github.marleys439.ktasks.yml`) using `org.kde.Platform//6.10`.
   - **`KPim6::AkonadiCore` (KOrganizer integration) is optional** at build time (`find_package(KPim6Akonadi QUIET)`) and passive at runtime (never starts Akonadi unless the daemon is already active in your session). Prebuilt `.flatpak` and `.pkg.tar.zst` release bundles disable compile-time Akonadi linkage for portability while keeping local `.ics` calendar reading active.
 
 ## Dependencies
 
 Minimum toolchain and library versions from [`CMakeLists.txt`](CMakeLists.txt):
 - CMake `>= 3.22`, C++20 compiler, Extra CMake Modules (`ECM >= 6.5.0`)
-- Qt 6 `>= 6.6.0` (`Core`, `Gui`, `Widgets`, `Qml`, `Quick`, `QuickControls2`, `Sql`, `Network`, `DBus`, `PrintSupport`, `Test`)
+- Qt 6 `>= 6.6.0` (`Core`, `Gui`, `Widgets`, `Qml`, `Quick`, `QuickControls2`, `Sql`, `Network`, `Multimedia`, `DBus`, `PrintSupport`, `Test`)
 - KDE Frameworks 6 `>= 6.5.0` (`CoreAddons`, `Config`, `I18n`, `CalendarCore`, `Notifications`, `DBusAddons`, `StatusNotifierItem`, `ColorScheme`, `GlobalAccel`, `WindowSystem`, `Crash`, `IconThemes`)
 - `KF6Kirigami >= 6.5.0`, `KF6KirigamiAddons >= 1.4`
 - `Qt6Keychain`, `OpenSSL`, `breeze-icons`, `qqc2-desktop-style`
@@ -84,7 +84,7 @@ Minimum toolchain and library versions from [`CMakeLists.txt`](CMakeLists.txt):
 #### Arch Linux / CachyOS / EndeavourOS
 ```bash
 sudo pacman -S --needed cmake extra-cmake-modules ninja base-devel \
-  qt6-base qt6-declarative kirigami kirigami-addons qqc2-desktop-style \
+  qt6-base qt6-declarative qt6-multimedia kirigami kirigami-addons qqc2-desktop-style \
   kcoreaddons kconfig ki18n kcalendarcore knotifications kdbusaddons \
   kstatusnotifieritem kcolorscheme kglobalaccel kwindowsystem kcrash \
   kiconthemes qtkeychain-qt6 breeze-icons openssl
@@ -137,6 +137,19 @@ Prebuilt bundles are attached to every tagged [GitHub Release](https://github.co
   notifications; the system-wide shortcut, taskbar badge and Do Not Disturb
   are Linux-only.
 
+## Repository Layout
+
+| Path | Contents |
+| --- | --- |
+| `src/core/` | Database, CalDAV sync, iCalendar, recurrence, and parsing (no UI) |
+| `src/app/` | Application, managers, and the QML interface (`qml/`) |
+| `tests/` | Unit, sync, and end-to-end UI tests |
+| `data/` | Desktop entry, AppStream metadata, icons, and sounds |
+| `po/` | Translations |
+| `packaging/` | `arch/` (PKGBUILD), `flatpak/` (manifest), `windows/` (portable zip scripts) |
+
+The website lives in the `gh-pages` branch.
+
 ## Building from Source & Installing
 
 ```bash
@@ -145,9 +158,9 @@ cmake --build build -j"$(nproc)"
 cmake --install build --strip
 ```
 
-Or build an Arch Linux package using [`packaging/PKGBUILD`](packaging/PKGBUILD):
+Or build an Arch Linux package using [`packaging/arch/PKGBUILD`](packaging/arch/PKGBUILD):
 ```bash
-cd packaging && makepkg -si
+cd packaging/arch && makepkg -si
 ```
 
 ## Running Tests & Validation

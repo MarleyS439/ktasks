@@ -14,8 +14,7 @@ class QPagedPaintDevice;
 /**
  * Generates KDE Breeze-styled printouts and PDF exports for tasks (Today,
  * Week / Next 7 days, Overdue, current view/list), daily routine, or journal
- * entries. PDFs are written with QPdfWriter everywhere; printing (desktop
- * only) uses Qt6::PrintSupport.
+ * entries. PDFs are written with QPdfWriter; printing uses Qt6::PrintSupport.
  */
 class PdfExporter : public QObject
 {

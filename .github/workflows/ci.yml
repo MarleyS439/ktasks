@@ -104,7 +104,7 @@ jobs:
           key: ucrt64-kf6calendarcore-${{ steps.kfver.outputs.ver }}
 
       - name: Build & install KF6CalendarCore
-        run: bash packaging/install-win-kcalendarcore.sh
+        run: bash packaging/windows/install-kcalendarcore.sh
 
       - name: Configure and build (Release)
         run: |

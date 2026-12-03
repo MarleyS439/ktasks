@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Assemble a self-contained portable Windows x86_64 bundle of KTasks from an
 # MSYS2 UCRT64 CMake build directory and verify standalone launch with isolated PATH.
-SRC_DIR="${1:?Usage: package-windows.sh <source-dir> <build-dir> <out-dir> <version>}"
+SRC_DIR="${1:?Usage: package.sh <source-dir> <build-dir> <out-dir> <version>}"
 BUILD_DIR="${2:?}"
 OUT_DIR="${3:?}"
 PKG_VER="${4:?}"
