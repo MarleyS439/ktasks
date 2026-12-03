@@ -39,6 +39,11 @@
     <binary>ktasks</binary>
   </provides>
   <releases>
+    <release version="1.1.6" date="2026-12-03">
+      <description>
+        <p>Fix the expanded notes editor of a task, which opened without showing the text being edited.</p>
+      </description>
+    </release>
     <release version="1.1.5" date="2026-12-03">
       <description>
         <p>KTasks is now a desktop-only application for Linux and Windows: the experimental Android version was discontinued and its code removed. Nothing changes on the desktop, and tasks synchronized with Nextcloud remain available on phones through apps such as Tasks.org and DAVx5.</p>

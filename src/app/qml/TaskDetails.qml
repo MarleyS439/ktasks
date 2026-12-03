@@ -739,6 +739,7 @@ Item {
                         Layout.fillWidth: true
                     }
                     QQC2.ToolButton {
+                        objectName: "expandNotesButton"
                         icon.name: "view-fullscreen"
                         text: i18nc("@action:button", "Expand")
                         onClicked: {
@@ -800,8 +801,10 @@ Item {
 
                 MarkdownEditor {
                     id: expandedNotesEditor
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
+                    objectName: "expandedNotesEditor"
+                    // Kirigami.Dialog only gives its content a width. Without a
+                    // height the text area collapses to nothing.
+                    height: Math.max(implicitHeight, expandedNotesDialog.contentItem.availableHeight)
                     readOnly: !root.editable
                     placeholderText: i18nc("@info:placeholder", "Notes (Markdown supported)")
                 }

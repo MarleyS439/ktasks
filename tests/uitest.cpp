@@ -306,6 +306,39 @@ private Q_SLOTS:
         QCOMPARE(m_app->store()->task(id)->title, QStringLiteral("Comprar pão"));
     }
 
+    void expandedNotesShowTheTextBeingEdited()
+    {
+        const QString text = QStringLiteral("# Notas\n\nlinha em edição");
+        const qlonglong id = m_app->quickAdd(QStringLiteral("Tarefa com notas"));
+        m_app->updateTask(id, QVariantMap{{QStringLiteral("notes"), text}});
+        switchSection(QStringLiteral("tasks"));
+        Q_EMIT m_app->showView(QStringLiteral("all"));
+        Q_EMIT m_app->showTask(id);
+        QQuickItem *details = nullptr;
+        QTRY_VERIFY((details = findItem(m_win->contentItem(), [id](QQuickItem *it) {
+                         return isType(it, "TaskDetails") && it->property("taskId").toLongLong() == id && reallyVisible(it);
+                     })));
+        QQuickItem *expand = findItem(details, [](QQuickItem *it) {
+            return it->objectName() == QLatin1String("expandNotesButton");
+        });
+        QVERIFY(expand);
+        QVERIFY(QMetaObject::invokeMethod(expand, "clicked"));
+
+        QQuickItem *editor = nullptr;
+        QTRY_VERIFY((editor = findItem(m_win->contentItem(), [](QQuickItem *it) {
+                         return it->objectName() == QLatin1String("expandedNotesEditor") && reallyVisible(it);
+                     })));
+        QCOMPARE(editor->property("text").toString(), text);
+        // The text must also be on screen: its area used to have no height.
+        auto *area = editor->property("editor").value<QQuickItem *>();
+        QVERIFY(area);
+        QTRY_VERIFY(area->parentItem()->parentItem()->height() > 200);
+
+        QTest::keyClick(m_win, Qt::Key_Escape);
+        QTRY_VERIFY(!editor->isVisible());
+        QVERIFY(QMetaObject::invokeMethod(m_win, "selectTask", Q_ARG(QVariant, 0)));
+    }
+
     void searchFiltersTheList()
     {
         m_app->quickAdd(QStringLiteral("Ligar para o médico"));
