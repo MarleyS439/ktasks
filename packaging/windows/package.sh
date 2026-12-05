@@ -168,6 +168,46 @@ while queue:
 print(f"Resolved and copied {copied} UCRT64 runtime DLLs")
 PYEOF
 
+# License texts of the bundled third-party libraries (Qt and KDE Frameworks
+# under the LGPL, OpenSSL under Apache-2.0, ...). pacman says which MSYS2
+# package owns each bundled file; that package's license folder is copied to
+# licenses/. Best effort: this step never fails the build.
+mkdir -p "$PKG_DIR/licenses"
+{
+    for f in "$PKG_DIR"/*.dll; do
+        if [[ -e "$f" ]]; then echo "/ucrt64/bin/$(basename "$f")"; fi
+    done
+    for d in "$PKG_DIR"/plugins/*/; do
+        if [[ -d "$d" ]]; then echo "$QT_PLUGINS_UNIX/$(basename "$d")"; fi
+    done
+    for d in "$PKG_DIR"/qml/Qt*/ "$PKG_DIR"/qml/org/kde/*/; do
+        if [[ -d "$d" ]]; then echo "$QT_QML_UNIX/${d#"$PKG_DIR"/qml/}"; fi
+    done
+} | while read -r path; do
+    LC_ALL=C pacman -Qqo "$path" 2>/dev/null || true
+done | sort -u > "$STAGE_DIR/bundled-packages.txt"
+
+{
+    echo "KTasks is licensed under the GNU GPL, version 3 or later (LICENSE.txt)."
+    echo "This bundle also contains the following third-party packages from MSYS2,"
+    echo "each under its own license. License texts are in the licenses folder."
+    echo
+} > "$PKG_DIR/THIRD-PARTY-LICENSES.txt"
+while read -r pkg; do
+    [[ -n "$pkg" ]] || continue
+    name="${pkg#mingw-w64-ucrt-x86_64-}"
+    license=$(LC_ALL=C pacman -Qi "$pkg" 2>/dev/null | sed -n 's/^Licenses *: *//p')
+    echo "$name: ${license:-unknown}" >> "$PKG_DIR/THIRD-PARTY-LICENSES.txt"
+    for dir in "/ucrt64/share/licenses/$name" "/ucrt64/share/licenses/$pkg"; do
+        if [[ -d "$dir" ]]; then
+            mkdir -p "$PKG_DIR/licenses/$name"
+            cp -a "$dir/." "$PKG_DIR/licenses/$name/" || true
+            break
+        fi
+    done
+done < "$STAGE_DIR/bundled-packages.txt"
+echo "Third-party packages listed in THIRD-PARTY-LICENSES.txt: $(wc -l < "$STAGE_DIR/bundled-packages.txt")"
+
 # Smoke-test the portable bundle with MSYS2 removed from PATH to prove
 # standalone execution, once per section of the window. The application writes
 # ktasks.log next to its database on Windows; any QML error fails the build.
