@@ -154,6 +154,9 @@ jobs:
       - name: Rebuild libical without Berkeley DB (AGPL)
         run: bash packaging/windows/install-libical.sh
 
+      - name: Rebuild Kirigami Addons without its GPL-only files
+        run: bash packaging/windows/install-kirigami-addons.sh
+
       - name: Build & install KF6CalendarCore
         run: bash packaging/windows/install-kcalendarcore.sh
 

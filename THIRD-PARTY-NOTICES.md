@@ -13,7 +13,8 @@ the `licenses` folder holds their license texts.
 | --- | --- | --- |
 | Qt 6 | LGPL-3.0-only | <https://www.qt.io/licensing/open-source-lgpl-obligations> |
 | KDE Frameworks (KConfig, KCoreAddons, KI18n, KNotifications, KCalendarCore and others) | LGPL-2.0-only OR LGPL-3.0-only | <https://invent.kde.org/frameworks> |
-| Kirigami and Kirigami Addons | LGPL-2.0-or-later | <https://invent.kde.org/frameworks/kirigami>, <https://invent.kde.org/libraries/kirigami-addons> |
+| Kirigami | LGPL-2.0-only OR LGPL-3.0-only | <https://invent.kde.org/frameworks/kirigami> |
+| Kirigami Addons | LGPL-2.0-or-later (see below for Windows) | <https://invent.kde.org/libraries/kirigami-addons> |
 | Breeze icons | LGPL-3.0-or-later | <https://invent.kde.org/frameworks/breeze-icons> |
 | libical | MPL-2.0 OR LGPL-2.1-only | <https://github.com/libical/libical> |
 | QtKeychain | BSD-3-Clause | <https://github.com/frankosterfeld/qtkeychain> |
@@ -31,6 +32,13 @@ the addresses above or, for the exact Windows builds, in the MSYS2 project
 
 **libical on Windows.** The Windows package uses libical built from the official 3.0.20 source with
 MSYS2's recipe and patch, with Berkeley DB storage turned off (`packaging/windows/install-libical.sh`).
+
+**Kirigami Addons on Windows.** The Windows package uses Kirigami Addons built from the official 1.16.2
+source with six GPL-2.0-or-later QML files removed (RadioSelector, its button and Material style,
+FormRadioSelectorDelegate and ConfigMobilePage, none of which KTasks uses), and the three LGPL files
+that mention them adjusted. Those changes are the script `packaging/windows/install-kirigami-addons.sh`,
+applied to the source at <https://download.kde.org/stable/kirigami-addons/>; the modified library
+remains under the LGPL.
 
 **Akonadi.** Reading KOrganizer calendars through Akonadi is optional and is turned off in the official
 packages; it is used only when you build KTasks yourself on a system with Akonadi.

@@ -260,7 +260,9 @@ while read -r pkg; do
     license=$(LC_ALL=C pacman -Qi "$pkg" 2>/dev/null | sed -n 's/^Licenses *: *//p')
     if [[ -n "${MIXED_OK[$pkg]:-}" ]]; then
         shipped=$(for f in "$PKG_DIR"/*.dll; do
-            [[ "$(LC_ALL=C pacman -Qqo "/ucrt64/bin/$(basename "$f")" 2>/dev/null)" == "$pkg" ]] && basename "$f"
+            if [[ "$(LC_ALL=C pacman -Qqo "/ucrt64/bin/$(basename "$f")" 2>/dev/null || true)" == "$pkg" ]]; then
+                basename "$f"
+            fi
         done | sort | tr '\n' ' ' | sed 's/ $//')
         [[ "$shipped" == "${MIXED_OK[$pkg]}" ]] && continue
         bad="$bad
@@ -283,6 +285,15 @@ if [[ -n "$bad" ]]; then
     exit 1
 fi
 echo "License check: no GPL-only or AGPL-only package in the bundle."
+
+# Same check per file, for QML and JavaScript shipped as source.
+gpl_files=$(grep -rlE "SPDX-License-Identifier: *A?GPL" "$PKG_DIR" --include='*.qml' --include='*.js' --include='*.mjs' 2>/dev/null || true)
+if [[ -n "$gpl_files" ]]; then
+    echo "ERROR: GPL-only files in the bundle:" >&2
+    echo "$gpl_files" >&2
+    exit 1
+fi
+echo "License check: no GPL-only QML or JavaScript file in the bundle."
 
 # Smoke-test the portable bundle with MSYS2 removed from PATH to prove
 # standalone execution, once per section of the window. The application writes
