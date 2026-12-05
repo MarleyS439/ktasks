@@ -83,7 +83,7 @@
         <div class="hero-copy">
           <div class="hero-kicker">
             <img src="assets/ktasks-symbolic.svg" alt="" width="16" height="16" class="symbolic-tint" />
-            <span data-i18n="heroKicker">Aplicativo Comunitário KDE · v1.1.6</span>
+            <span data-i18n="heroKicker">Aplicativo para o KDE Plasma · v1.2.0</span>
           </div>
           <h1 data-i18n="heroTitle">Organize tarefas, foco e rotina em sintonia com o KDE Plasma</h1>
           <p class="hero-lead" data-i18n="heroLead">
@@ -98,8 +98,8 @@
               </svg>
               <span data-i18n="ctaDownload">Baixar e Instalar</span>
             </a>
-            <a href="https://github.com/MarleyS439/ktasks/releases/tag/v1.1.6" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary">
-              <span data-i18n="ctaRelease">Release v1.1.6</span>
+            <a href="https://github.com/MarleyS439/ktasks/releases/tag/v1.2.0" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary">
+              <span data-i18n="ctaRelease">Release v1.2.0</span>
             </a>
           </div>
 
@@ -248,9 +248,9 @@
             </p>
           </div>
           <div class="pillar-card">
-            <h3 data-i18n="p3Title">Código Aberto Auditável</h3>
+            <h3 data-i18n="p3Title">Código Público e Auditável</h3>
             <p data-i18n="p3Desc">
-              Licença <strong>GPL-3.0-or-later</strong>, zero rastreamento e build contínuo no GitHub Actions com suíte de testes automatizados (C++ / CalDAV / Sync / UI).
+              Gratuito para baixar e usar (<strong>software proprietário</strong>), zero rastreamento e build contínuo no GitHub Actions com suíte de testes automatizados (C++ / CalDAV / Sync / UI).
             </p>
           </div>
         </div>
@@ -325,7 +325,7 @@
                 <h3>Flatpak Bundle (<code>org.kde.Platform//6.10</code>)</h3>
                 <p data-i18n="fpNote">Recomendado para Ubuntu, Fedora, Debian, Mint, openSUSE e desktops não-Arch.</p>
               </div>
-              <a href="https://github.com/MarleyS439/ktasks/releases/download/v1.1.6/io.github.marleys439.ktasks-x86_64.flatpak" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadFlatpak">Baixar .flatpak (v1.1.6)</a>
+              <a href="https://github.com/MarleyS439/ktasks/releases/download/v1.2.0/io.github.marleys439.ktasks-x86_64.flatpak" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadFlatpak">Baixar .flatpak (v1.2.0)</a>
             </div>
             <div class="code-wrap">
               <pre><code id="cmd-flatpak">flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -341,10 +341,10 @@ flatpak run io.github.marleys439.ktasks</code></pre>
                 <h3>Arch Linux / CachyOS / EndeavourOS (<code>.pkg.tar.zst</code>)</h3>
                 <p data-i18n="archNote">Instalação nativa via pacman ou compilação local usando o PKGBUILD incluído.</p>
               </div>
-              <a href="https://github.com/MarleyS439/ktasks/releases/download/v1.1.6/ktasks-1.1.6-1-x86_64.pkg.tar.zst" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadArch">Baixar .pkg.tar.zst (v1.1.6)</a>
+              <a href="https://github.com/MarleyS439/ktasks/releases/download/v1.2.0/ktasks-1.2.0-1-x86_64.pkg.tar.zst" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadArch">Baixar .pkg.tar.zst (v1.2.0)</a>
             </div>
             <div class="code-wrap">
-              <pre><code id="cmd-arch">sudo pacman -U ktasks-1.1.6-1-x86_64.pkg.tar.zst</code></pre>
+              <pre><code id="cmd-arch">sudo pacman -U ktasks-1.2.0-1-x86_64.pkg.tar.zst</code></pre>
               <button type="button" class="copy-btn" data-copy="cmd-arch" data-i18n="btnCopy">Copiar</button>
             </div>
           </div>
@@ -355,11 +355,11 @@ flatpak run io.github.marleys439.ktasks</code></pre>
                 <h3>Windows 10 / 11 (<code>x86_64 Portable .zip</code>)</h3>
                 <p data-i18n="winNote">Pacote portátil completo (ktasks.exe + bibliotecas Qt 6/KF6). Extrair e executar, sem instalador.</p>
               </div>
-              <a href="https://github.com/MarleyS439/ktasks/releases/download/v1.1.6/ktasks-1.1.6-windows-x86_64.zip" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadWindows">Baixar Windows .zip (v1.1.6)</a>
+              <a href="https://github.com/MarleyS439/ktasks/releases/download/v1.2.0/ktasks-1.2.0-windows-x86_64.zip" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadWindows">Baixar Windows .zip (v1.2.0)</a>
             </div>
             <div class="code-wrap">
-              <pre><code id="cmd-windows">Expand-Archive ktasks-1.1.6-windows-x86_64.zip -DestinationPath .
-.\ktasks-1.1.6-windows-x86_64\ktasks.exe</code></pre>
+              <pre><code id="cmd-windows">Expand-Archive ktasks-1.2.0-windows-x86_64.zip -DestinationPath .
+.\ktasks-1.2.0-windows-x86_64\ktasks.exe</code></pre>
               <button type="button" class="copy-btn" data-copy="cmd-windows" data-i18n="btnCopy">Copiar</button>
             </div>
           </div>
@@ -370,7 +370,7 @@ flatpak run io.github.marleys439.ktasks</code></pre>
                 <h3>CMake + KDE Frameworks 6</h3>
                 <p data-i18n="srcNote">Compilação direta com suporte completo a KDE Plasma e testes unitários.</p>
               </div>
-              <a href="https://github.com/MarleyS439/ktasks/releases/tag/v1.1.6" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary">SHA256SUMS.txt</a>
+              <a href="https://github.com/MarleyS439/ktasks/releases/tag/v1.2.0" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary">SHA256SUMS.txt</a>
             </div>
             <div class="code-wrap">
               <pre><code id="cmd-source">git clone https://github.com/MarleyS439/ktasks.git
@@ -392,7 +392,7 @@ cmake --install build --strip</code></pre>
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="assets/ktasks.svg" alt="KTasks" width="24" height="24" />
-        <span><strong>KTasks</strong> · &copy; 2026 MarleyS439 · GPL-3.0-or-later</span>
+        <span><strong>KTasks</strong> · &copy; 2026 MarleyS439 · <a href="https://github.com/MarleyS439/ktasks/blob/main/LICENSE">Licença</a></span>
       </div>
       <div class="footer-links">
         <a href="https://github.com/MarleyS439/ktasks" target="_blank" rel="noopener noreferrer">Repositório</a>
