@@ -247,10 +247,26 @@ echo "Third-party packages listed in THIRD-PARTY-LICENSES.txt: $(wc -l < "$STAGE
 # KTasks is proprietary: the bundle may not contain anything whose only
 # license is the GPL or the AGPL. LGPL, permissive licenses, dual licenses
 # with a non-GPL choice and the GCC runtime exception are fine.
+# Packages whose license mixes GPL parts with the library we ship: allowed only
+# while the bundle holds exactly these files from them (all LGPL or permissive).
+declare -A MIXED_OK=(
+    [mingw-w64-ucrt-x86_64-gettext-runtime]="libintl-8.dll"   # LGPL-2.1+; GPL: gettext tools
+    [mingw-w64-ucrt-x86_64-libiconv]="libiconv-2.dll"         # LGPL-2.1+; GPL: documentation
+    [mingw-w64-ucrt-x86_64-xz]="liblzma-5.dll"                # 0BSD; GPL: xzgrep and other scripts
+)
 bad=""
 while read -r pkg; do
     [[ -n "$pkg" ]] || continue
     license=$(LC_ALL=C pacman -Qi "$pkg" 2>/dev/null | sed -n 's/^Licenses *: *//p')
+    if [[ -n "${MIXED_OK[$pkg]:-}" ]]; then
+        shipped=$(for f in "$PKG_DIR"/*.dll; do
+            [[ "$(LC_ALL=C pacman -Qqo "/ucrt64/bin/$(basename "$f")" 2>/dev/null)" == "$pkg" ]] && basename "$f"
+        done | sort | tr '\n' ' ' | sed 's/ $//')
+        [[ "$shipped" == "${MIXED_OK[$pkg]}" ]] && continue
+        bad="$bad
+  $pkg: $license (bundled: $shipped; allowed: ${MIXED_OK[$pkg]})"
+        continue
+    fi
     if ! python3 -c '
 import re, sys
 expr = sys.argv[1].replace("spdx:", "")

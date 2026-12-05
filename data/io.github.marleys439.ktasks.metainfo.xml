@@ -39,6 +39,12 @@
     <binary>ktasks</binary>
   </provides>
   <releases>
+    <release version="1.2.0" date="2026-12-05">
+      <description>
+        <p>New license: KTasks is now proprietary software, free to download and use, but not to modify or redistribute. Versions up to 1.1.6 remain under the GPL-3.0-or-later.</p>
+        <p>The Windows package includes the license texts of the bundled libraries and is smaller: libraries that nothing loaded were removed.</p>
+      </description>
+    </release>
     <release version="1.1.6" date="2026-12-03">
       <description>
         <p>Fix the expanded notes editor of a task, which opened without showing the text being edited.</p>
