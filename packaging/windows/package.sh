@@ -208,6 +208,9 @@ PYEOF
 # package owns each bundled file; that package's license folder is copied to
 # licenses/. Best effort: this step never fails the build.
 mkdir -p "$PKG_DIR/licenses"
+# The KDE packages from MSYS2 do not install their license texts: ship the
+# LGPL texts (LGPL-3.0 is a set of additions to the GPL-3.0, so that text too).
+cp -a "$SRC_DIR/packaging/windows/lgpl-texts" "$PKG_DIR/licenses/LGPL-texts"
 {
     for f in "$PKG_DIR"/*.dll; do
         if [[ -e "$f" ]]; then echo "/ucrt64/bin/$(basename "$f")"; fi
@@ -273,7 +276,10 @@ while read -r pkg; do
 import re, sys
 expr = sys.argv[1].replace("spdx:", "")
 def ok(choice):
-    return " WITH " in choice or not re.search(r"(^|[^L])A?GPL", choice)
+    # GCC runtime libraries carry the GCC runtime exception; Qt packages are
+    # LGPL-3.0 for the libraries, their GPL parts are tools that are not shipped.
+    return ("GCC-exception" in choice or choice.startswith("LGPL")
+            or not re.search(r"(^|[^L])A?GPL", choice))
 sys.exit(0 if any(ok(c) for c in re.split(r"\s+OR\s+", expr)) else 1)
 ' "$license"; then
         bad="$bad

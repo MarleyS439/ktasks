@@ -7,7 +7,8 @@ grant for those components.
 On Linux (Arch package, Flatpak and builds from source), these components come from your distribution
 or from the KDE Flatpak runtime and are not included in KTasks. The Windows package includes copies of
 them, unmodified, next to `ktasks.exe`; `THIRD-PARTY-LICENSES.txt` lists each one with its license, and
-the `licenses` folder holds their license texts.
+the `licenses` folder holds their license texts (the LGPL texts, for the KDE libraries, are in
+`licenses/LGPL-texts`).
 
 | Component | License | Source and license text |
 | --- | --- | --- |
