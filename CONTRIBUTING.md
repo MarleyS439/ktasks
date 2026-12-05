@@ -27,4 +27,4 @@ desktop-file-validate data/io.github.marleys439.ktasks.desktop
 ```
 
 5. Never include personal data, credentials, email addresses, private Nextcloud URLs, or local databases in commits or tests.
-6. Ensure every source file includes a valid `SPDX-License-Identifier: GPL-3.0-or-later` header.
+6. Ensure every source file includes a valid `SPDX-License-Identifier: LicenseRef-KTasks-Proprietary` header. Contributions are accepted under the terms of section 3 of [LICENSE](LICENSE).

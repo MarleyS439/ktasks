@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-KTasks-Proprietary
 //
 // End-to-end interaction test of the real main window (Main.qml): every
 // section, the settings tabs, the dialogs, and typical keyboard and mouse

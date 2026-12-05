@@ -1200,6 +1200,19 @@ msgstr "A senha atual está incorreta."
 msgid "Unlock the entry before exporting."
 msgstr "Desbloqueie a entrada antes de exportar."
 
+#: src/app/main.cpp:142
+#, kde-format
+msgid ""
+"Proprietary software. You may download and use it for free, but not "
+"redistribute, modify or sell it.\n"
+"\n"
+"Full terms: %1"
+msgstr ""
+"Software proprietário. Você pode baixar e usar gratuitamente, mas não pode "
+"redistribuir, modificar nem vender.\n"
+"\n"
+"Termos completos: %1"
+
 #: src/app/main.cpp:86
 #, kde-format
 msgid ""

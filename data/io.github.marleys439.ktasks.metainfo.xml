@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>io.github.marleys439.ktasks</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>GPL-3.0-or-later</project_license>
+  <project_license>LicenseRef-proprietary=https://github.com/MarleyS439/ktasks/blob/main/LICENSE</project_license>
   <name>KTasks</name>
   <summary>Task, priority matrix, Pomodoro, routine, and journal manager for KDE Plasma</summary>
   <summary xml:lang="pt-BR">Gerenciador de tarefas, matriz de prioridades, Pomodoro, rotina e diário para o KDE Plasma</summary>
