@@ -6,7 +6,7 @@
     Optionally synchronized with Nextcloud (Tasks CalDAV, Calendar &amp; Notes)
   </p>
   <p>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg" alt="License: GPL-3.0-or-later" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Proprietary%2C%20free%20to%20use-lightgrey.svg" alt="License: proprietary, free to use" /></a>
     <img src="https://img.shields.io/badge/Qt-6.6%2B-41CD52.svg" alt="Qt 6.6+" />
     <img src="https://img.shields.io/badge/KDE%20Frameworks-6.5%2B-1D99F3.svg" alt="KDE Frameworks 6.5+" />
     <img src="https://img.shields.io/badge/Desktop-KDE%20Plasma%206-1D99F3.svg" alt="KDE Plasma 6" />
@@ -199,5 +199,8 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md). All p
 
 ## License
 
-This project is licensed under the **GNU General Public License v3.0 or later** ([`GPL-3.0-or-later`](LICENSES/GPL-3.0-or-later.txt)).
-AppStream metadata is licensed under [`CC0-1.0`](LICENSES/CC0-1.0.txt).
+Copyright © 2026 MarleyS439. All rights reserved.
+
+Since version 1.2.0, KTasks is **proprietary software**. Anyone, including companies, may download the official releases and install and use them for free, on any number of computers. Redistributing it (including on the AUR, Flathub or app stores), selling it, modifying it, creating derivative versions or reusing the code in other projects is **not** allowed without written permission. The source code is public for reference and security review only. See [LICENSE](LICENSE) for the full terms; to ask for other permissions, open an issue.
+
+Versions up to and including 1.1.6 were released under the GNU General Public License v3.0 or later, and copies of those versions remain under that license. AppStream metadata is licensed under [`CC0-1.0`](LICENSES/CC0-1.0.txt). Third-party libraries used by KTasks (Qt, KDE Frameworks, libical, OpenSSL and others) remain under their own licenses. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

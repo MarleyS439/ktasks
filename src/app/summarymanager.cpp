@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-KTasks-Proprietary
 #include "summarymanager.h"
 #include "analyticsmanager.h"
 #include "database.h"

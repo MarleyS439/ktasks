@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-KTasks-Proprietary
 #include "application.h"
 #include "database.h"
 #include "logging.h"
@@ -137,8 +137,11 @@ int main(int argc, char *argv[])
                      i18n("KTasks"),
                      QStringLiteral(KTASKS_VERSION),
                      i18n("Tasks, routines, and journal for Plasma — local or synchronized with Nextcloud"),
-                     KAboutLicense::GPL_V3,
+                     KAboutLicense::Custom,
                      i18n("© 2026 MarleyS439"));
+    about.setLicenseText(i18n("Proprietary software. You may download and use it for free, but not redistribute, modify or sell it.\n\n"
+                              "Full terms: %1",
+                              QStringLiteral("https://github.com/MarleyS439/ktasks/blob/main/LICENSE")));
     about.addAuthor(i18n("MarleyS439"), i18n("Author & Maintainer"), QString(), QStringLiteral("https://github.com/MarleyS439"));
     about.setOrganizationDomain("marleys439.github.io");
     about.setDesktopFileName(QStringLiteral("io.github.marleys439.ktasks"));

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-KTasks-Proprietary
 #include "syncmanager.h"
 #include "logging.h"
 #include "settings.h"

@@ -20,6 +20,7 @@ cmake --install "$BUILD_DIR" --prefix "$STAGE_DIR"
 
 cp -v "$STAGE_DIR/bin/ktasks.exe" "$PKG_DIR/ktasks.exe"
 cp -v "$SRC_DIR/LICENSE" "$PKG_DIR/LICENSE.txt"
+cp -v "$SRC_DIR/THIRD-PARTY-NOTICES.md" "$PKG_DIR/THIRD-PARTY-NOTICES.md"
 
 # On Windows KDE installs data files (KTasks' own translations, its notifyrc)
 # under bin/data, not share. Qt looks for GenericDataLocation files in
@@ -168,11 +169,48 @@ while queue:
 print(f"Resolved and copied {copied} UCRT64 runtime DLLs")
 PYEOF
 
+# Drop DLLs that nothing in the bundle loads. windeployqt also deploys the
+# dependencies of plugins removed above (FFmpeg and its codecs, among them
+# GPL-only ones such as x264, x265 and Xvid); they are never loaded.
+# OpenSSL stays: Qt's TLS backend loads it by name, not through an import.
+PKG_DIR_WIN="$(cygpath -w "$PKG_DIR")" python3 - << 'PYEOF'
+import os, re, subprocess
+
+pkg_dir = os.environ["PKG_DIR_WIN"]
+dll_re = re.compile(r"DLL Name:\s+(\S+)")
+imports, top = {}, {}
+for root, _, files in os.walk(pkg_dir):
+    for fn in files:
+        if fn.lower().endswith((".exe", ".dll")):
+            path = os.path.join(root, fn)
+            out = subprocess.check_output(["objdump", "-p", path], text=True, errors="ignore",
+                                          env=dict(os.environ, LC_ALL="C"))
+            imports[path] = [m.group(1).lower() for m in dll_re.finditer(out)]
+            if root == pkg_dir:
+                top[fn.lower()] = path
+needed = set()
+stack = [p for p in imports if os.path.dirname(p) != pkg_dir or p.lower().endswith(".exe")]
+stack += [p for name, p in top.items() if re.match(r"lib(ssl|crypto)-\d+(-x64)?\.dll$", name)]
+while stack:
+    path = stack.pop()
+    if path in needed:
+        continue
+    needed.add(path)
+    stack += [top[d] for d in imports.get(path, []) if d in top]
+removed = sorted(os.path.basename(p) for p in top.values() if p not in needed)
+for name in removed:
+    os.remove(os.path.join(pkg_dir, name))
+print(f"Removed {len(removed)} DLLs that nothing loads: {' '.join(removed)}")
+PYEOF
+
 # License texts of the bundled third-party libraries (Qt and KDE Frameworks
 # under the LGPL, OpenSSL under Apache-2.0, ...). pacman says which MSYS2
 # package owns each bundled file; that package's license folder is copied to
 # licenses/. Best effort: this step never fails the build.
 mkdir -p "$PKG_DIR/licenses"
+# The KDE packages from MSYS2 do not install their license texts: ship the
+# LGPL texts (LGPL-3.0 is a set of additions to the GPL-3.0, so that text too).
+cp -a "$SRC_DIR/packaging/windows/lgpl-texts" "$PKG_DIR/licenses/LGPL-texts"
 {
     for f in "$PKG_DIR"/*.dll; do
         if [[ -e "$f" ]]; then echo "/ucrt64/bin/$(basename "$f")"; fi
@@ -188,7 +226,8 @@ mkdir -p "$PKG_DIR/licenses"
 done | sort -u > "$STAGE_DIR/bundled-packages.txt"
 
 {
-    echo "KTasks is licensed under the GNU GPL, version 3 or later (LICENSE.txt)."
+    echo "KTasks is proprietary software (LICENSE.txt). It is free to use, but it may not"
+    echo "be modified or redistributed; see LICENSE.txt and THIRD-PARTY-NOTICES.md."
     echo "This bundle also contains the following third-party packages from MSYS2,"
     echo "each under its own license. License texts are in the licenses folder."
     echo
@@ -207,6 +246,60 @@ while read -r pkg; do
     done
 done < "$STAGE_DIR/bundled-packages.txt"
 echo "Third-party packages listed in THIRD-PARTY-LICENSES.txt: $(wc -l < "$STAGE_DIR/bundled-packages.txt")"
+
+# KTasks is proprietary: the bundle may not contain anything whose only
+# license is the GPL or the AGPL. LGPL, permissive licenses, dual licenses
+# with a non-GPL choice and the GCC runtime exception are fine.
+# Packages whose license mixes GPL parts with the library we ship: allowed only
+# while the bundle holds exactly these files from them (all LGPL or permissive).
+declare -A MIXED_OK=(
+    [mingw-w64-ucrt-x86_64-gettext-runtime]="libintl-8.dll"   # LGPL-2.1+; GPL: gettext tools
+    [mingw-w64-ucrt-x86_64-libiconv]="libiconv-2.dll"         # LGPL-2.1+; GPL: documentation
+    [mingw-w64-ucrt-x86_64-xz]="liblzma-5.dll"                # 0BSD; GPL: xzgrep and other scripts
+)
+bad=""
+while read -r pkg; do
+    [[ -n "$pkg" ]] || continue
+    license=$(LC_ALL=C pacman -Qi "$pkg" 2>/dev/null | sed -n 's/^Licenses *: *//p')
+    if [[ -n "${MIXED_OK[$pkg]:-}" ]]; then
+        shipped=$(for f in "$PKG_DIR"/*.dll; do
+            if [[ "$(LC_ALL=C pacman -Qqo "/ucrt64/bin/$(basename "$f")" 2>/dev/null || true)" == "$pkg" ]]; then
+                basename "$f"
+            fi
+        done | sort | tr '\n' ' ' | sed 's/ $//')
+        [[ "$shipped" == "${MIXED_OK[$pkg]}" ]] && continue
+        bad="$bad
+  $pkg: $license (bundled: $shipped; allowed: ${MIXED_OK[$pkg]})"
+        continue
+    fi
+    if ! python3 -c '
+import re, sys
+expr = sys.argv[1].replace("spdx:", "")
+def ok(choice):
+    # GCC runtime libraries carry the GCC runtime exception; Qt packages are
+    # LGPL-3.0 for the libraries, their GPL parts are tools that are not shipped.
+    return ("GCC-exception" in choice or choice.startswith("LGPL")
+            or not re.search(r"(^|[^L])A?GPL", choice))
+sys.exit(0 if any(ok(c) for c in re.split(r"\s+OR\s+", expr)) else 1)
+' "$license"; then
+        bad="$bad
+  $pkg: $license"
+    fi
+done < "$STAGE_DIR/bundled-packages.txt"
+if [[ -n "$bad" ]]; then
+    echo "ERROR: GPL/AGPL-only packages in the bundle:$bad" >&2
+    exit 1
+fi
+echo "License check: no GPL-only or AGPL-only package in the bundle."
+
+# Same check per file, for QML and JavaScript shipped as source.
+gpl_files=$(grep -rlE "SPDX-License-Identifier: *A?GPL" "$PKG_DIR" --include='*.qml' --include='*.js' --include='*.mjs' 2>/dev/null || true)
+if [[ -n "$gpl_files" ]]; then
+    echo "ERROR: GPL-only files in the bundle:" >&2
+    echo "$gpl_files" >&2
+    exit 1
+fi
+echo "License check: no GPL-only QML or JavaScript file in the bundle."
 
 # Smoke-test the portable bundle with MSYS2 removed from PATH to prove
 # standalone execution, once per section of the window. The application writes

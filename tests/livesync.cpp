@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-KTasks-Proprietary
 // Manual check against a real server (not run by ctest):
 //   livesync https://cloud.example.com user app-password
 // Uses a throw-away database; creates, edits and deletes one task named "KTasks livesync".

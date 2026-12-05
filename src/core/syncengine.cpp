@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-KTasks-Proprietary
 #include "syncengine.h"
 #include "icscodec.h"
 #include "logging.h"

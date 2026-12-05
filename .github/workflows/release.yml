@@ -100,6 +100,9 @@ jobs:
           msystem: UCRT64
           update: true
           install: >-
+            perl
+            flex
+            patch
             mingw-w64-ucrt-x86_64-toolchain
             mingw-w64-ucrt-x86_64-cmake
             mingw-w64-ucrt-x86_64-ninja
@@ -147,6 +150,12 @@ jobs:
             C:/msys64/ucrt64/lib/libKF6CalendarCore*
             C:/msys64/ucrt64/bin/libKF6CalendarCore*
           key: ucrt64-kf6calendarcore-${{ steps.kfver.outputs.ver }}
+
+      - name: Rebuild libical without Berkeley DB (AGPL)
+        run: bash packaging/windows/install-libical.sh
+
+      - name: Rebuild Kirigami Addons without its GPL-only files
+        run: bash packaging/windows/install-kirigami-addons.sh
 
       - name: Build & install KF6CalendarCore
         run: bash packaging/windows/install-kcalendarcore.sh
