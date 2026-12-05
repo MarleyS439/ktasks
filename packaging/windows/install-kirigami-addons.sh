@@ -40,7 +40,10 @@ GPL_FILES = [
 ]
 EDITS = {
     "src/components/CMakeLists.txt": [("    RadioSelector.qml\n", ""), ("    styles/Material/RadioSelector.qml\n", "")],
-    "src/components/templates/CMakeLists.txt": [("    RadioSelector.qml\n", ""), ("    private/RadioSelectorButton.qml\n", "")],
+    "src/components/templates/CMakeLists.txt": [
+        ("    RadioSelector.qml\n", ""),
+        ("ecm_target_qml_sources(componentstemplatesplugin PRIVATE PATH private SOURCES\n"
+         "    private/RadioSelectorButton.qml\n)\n\n", "")],
     "src/formcard/CMakeLists.txt": [("    FormRadioSelectorDelegate.qml\n", "")],
     "src/settings/private/CMakeLists.txt": [("    ConfigMobilePage.qml\n", "")],
     "src/components/componentsplugin.cpp": [
