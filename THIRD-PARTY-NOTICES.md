@@ -12,7 +12,7 @@ the `licenses` folder holds their license texts (the LGPL texts, for the KDE lib
 
 | Component | License | Source and license text |
 | --- | --- | --- |
-| Qt 6 | LGPL-3.0-only | <https://www.qt.io/licensing/open-source-lgpl-obligations> |
+| Qt 6 (Core, Gui, Widgets, Qml, Quick, QuickControls2, Sql, Network, Multimedia, PrintSupport, DBus) | LGPL-3.0-only | <https://www.qt.io/licensing/open-source-lgpl-obligations> |
 | KDE Frameworks (KConfig, KCoreAddons, KI18n, KNotifications, KCalendarCore and others) | LGPL-2.0-only OR LGPL-3.0-only | <https://invent.kde.org/frameworks> |
 | Kirigami | LGPL-2.0-only OR LGPL-3.0-only | <https://invent.kde.org/frameworks/kirigami> |
 | Kirigami Addons | LGPL-2.0-or-later (see below for Windows) | <https://invent.kde.org/libraries/kirigami-addons> |
@@ -40,6 +40,13 @@ FormRadioSelectorDelegate and ConfigMobilePage, none of which KTasks uses), and 
 that mention them adjusted. Those changes are the script `packaging/windows/install-kirigami-addons.sh`,
 applied to the source at <https://download.kde.org/stable/kirigami-addons/>; the modified library
 remains under the LGPL.
+
+**Qt Multimedia.** Qt Multimedia plays the completion sound. On Linux it comes from your distribution
+or the Flatpak runtime. The Windows package uses Qt's native Windows media backend
+(`windowsmediaplugin.dll`) and does not include FFmpeg.
+
+**Completion sound.** `data/sounds/task-complete.wav` is original to KTasks: it was synthesized for the
+project (two sine tones, C6 and G6) and contains no third-party recordings.
 
 **Akonadi.** Reading KOrganizer calendars through Akonadi is optional and is turned off in the official
 packages; it is used only when you build KTasks yourself on a system with Akonadi.
