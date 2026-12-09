@@ -22,7 +22,7 @@
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="KTasks para KDE Plasma 6: Painel de Resumo, Matriz de Eisenhower, Pomodoro, Rotina e Diário" />
+  <meta property="og:image:alt" content="KTasks para KDE Plasma 6: Rotina de Hoje, Matriz de Eisenhower, Pomodoro e Diário" />
 
   <!-- Twitter / X / Discord / Telegram / SharePreview -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -83,7 +83,7 @@
         <div class="hero-copy">
           <div class="hero-kicker">
             <img src="assets/ktasks-symbolic.svg" alt="" width="16" height="16" class="symbolic-tint" />
-            <span data-i18n="heroKicker">Aplicativo para o KDE Plasma · v1.2.0</span>
+            <span data-i18n="heroKicker">Aplicativo para o KDE Plasma · v1.2.1</span>
           </div>
           <h1 data-i18n="heroTitle">Organize tarefas, foco e rotina em sintonia com o KDE Plasma</h1>
           <p class="hero-lead" data-i18n="heroLead">
@@ -98,8 +98,8 @@
               </svg>
               <span data-i18n="ctaDownload">Baixar e Instalar</span>
             </a>
-            <a href="https://github.com/MarleyS439/ktasks/releases/tag/v1.2.0" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary">
-              <span data-i18n="ctaRelease">Release v1.2.0</span>
+            <a href="https://github.com/MarleyS439/ktasks/releases/tag/v1.2.1" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary">
+              <span data-i18n="ctaRelease">Release v1.2.1</span>
             </a>
           </div>
 
@@ -116,7 +116,7 @@
           <div class="breeze-titlebar">
             <div class="titlebar-left">
               <img src="assets/ktasks.svg" alt="" width="18" height="18" />
-              <span class="titlebar-text" id="windowTitle">KTasks — Resumo Inicial</span>
+              <span class="titlebar-text" id="windowTitle">KTasks — Rotina de Hoje</span>
             </div>
             <div class="titlebar-tabs" role="tablist" aria-label="Telas do aplicativo">
               <button type="button" role="tab" aria-selected="true" class="win-tab active" data-screen="summary" data-i18n="tabSummary">Resumo</button>
@@ -131,7 +131,7 @@
 
           <div class="breeze-viewport">
             <button type="button" id="screenshotZoomBtn" class="viewport-zoom" title="Ampliar captura" aria-label="Ampliar captura">
-              <img id="previewImage" src="assets/summary.png" alt="Captura de tela do painel Resumo do KTasks" />
+              <img id="previewImage" src="assets/summary.png" alt="Captura de tela da Rotina de Hoje do KTasks" />
               <span class="zoom-pill" data-i18n="zoomHint">Clique para ampliar</span>
             </button>
           </div>
@@ -325,7 +325,7 @@
                 <h3>Flatpak Bundle (<code>org.kde.Platform//6.10</code>)</h3>
                 <p data-i18n="fpNote">Recomendado para Ubuntu, Fedora, Debian, Mint, openSUSE e desktops não-Arch.</p>
               </div>
-              <a href="https://github.com/MarleyS439/ktasks/releases/download/v1.2.0/io.github.marleys439.ktasks-x86_64.flatpak" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadFlatpak">Baixar .flatpak (v1.2.0)</a>
+              <a href="https://github.com/MarleyS439/ktasks/releases/download/v1.2.1/io.github.marleys439.ktasks-x86_64.flatpak" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadFlatpak">Baixar .flatpak (v1.2.1)</a>
             </div>
             <div class="code-wrap">
               <pre><code id="cmd-flatpak">flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -341,10 +341,10 @@ flatpak run io.github.marleys439.ktasks</code></pre>
                 <h3>Arch Linux / CachyOS / EndeavourOS (<code>.pkg.tar.zst</code>)</h3>
                 <p data-i18n="archNote">Instalação nativa via pacman ou compilação local usando o PKGBUILD incluído.</p>
               </div>
-              <a href="https://github.com/MarleyS439/ktasks/releases/download/v1.2.0/ktasks-1.2.0-1-x86_64.pkg.tar.zst" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadArch">Baixar .pkg.tar.zst (v1.2.0)</a>
+              <a href="https://github.com/MarleyS439/ktasks/releases/download/v1.2.1/ktasks-1.2.1-1-x86_64.pkg.tar.zst" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadArch">Baixar .pkg.tar.zst (v1.2.1)</a>
             </div>
             <div class="code-wrap">
-              <pre><code id="cmd-arch">sudo pacman -U ktasks-1.2.0-1-x86_64.pkg.tar.zst</code></pre>
+              <pre><code id="cmd-arch">sudo pacman -U ktasks-1.2.1-1-x86_64.pkg.tar.zst</code></pre>
               <button type="button" class="copy-btn" data-copy="cmd-arch" data-i18n="btnCopy">Copiar</button>
             </div>
           </div>
@@ -355,11 +355,11 @@ flatpak run io.github.marleys439.ktasks</code></pre>
                 <h3>Windows 10 / 11 (<code>x86_64 Portable .zip</code>)</h3>
                 <p data-i18n="winNote">Pacote portátil completo (ktasks.exe + bibliotecas Qt 6/KF6). Extrair e executar, sem instalador.</p>
               </div>
-              <a href="https://github.com/MarleyS439/ktasks/releases/download/v1.2.0/ktasks-1.2.0-windows-x86_64.zip" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadWindows">Baixar Windows .zip (v1.2.0)</a>
+              <a href="https://github.com/MarleyS439/ktasks/releases/download/v1.2.1/ktasks-1.2.1-windows-x86_64.zip" class="breeze-btn breeze-btn-primary" data-i18n="btnDownloadWindows">Baixar Windows .zip (v1.2.1)</a>
             </div>
             <div class="code-wrap">
-              <pre><code id="cmd-windows">Expand-Archive ktasks-1.2.0-windows-x86_64.zip -DestinationPath .
-.\ktasks-1.2.0-windows-x86_64\ktasks.exe</code></pre>
+              <pre><code id="cmd-windows">Expand-Archive ktasks-1.2.1-windows-x86_64.zip -DestinationPath .
+.\ktasks-1.2.1-windows-x86_64\ktasks.exe</code></pre>
               <button type="button" class="copy-btn" data-copy="cmd-windows" data-i18n="btnCopy">Copiar</button>
             </div>
           </div>
@@ -370,7 +370,7 @@ flatpak run io.github.marleys439.ktasks</code></pre>
                 <h3>CMake + KDE Frameworks 6</h3>
                 <p data-i18n="srcNote">Compilação direta com suporte completo a KDE Plasma e testes unitários.</p>
               </div>
-              <a href="https://github.com/MarleyS439/ktasks/releases/tag/v1.2.0" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary">SHA256SUMS.txt</a>
+              <a href="https://github.com/MarleyS439/ktasks/releases/tag/v1.2.1" target="_blank" rel="noopener noreferrer" class="breeze-btn breeze-btn-secondary">SHA256SUMS.txt</a>
             </div>
             <div class="code-wrap">
               <pre><code id="cmd-source">git clone https://github.com/MarleyS439/ktasks.git
