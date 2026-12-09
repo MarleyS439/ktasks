@@ -29,6 +29,8 @@
 #include <QDir>
 #include <QFile>
 #include <QGuiApplication>
+#include <QPixmapCache>
+#include <QTimer>
 #include <QLocale>
 #include <QProcess>
 #include <QQmlEngine>
@@ -38,6 +40,9 @@
 #include <QTimeZone>
 #include <QUrlQuery>
 #include <QWindow>
+#if defined(__GLIBC__)
+#include <malloc.h>
+#endif
 #include <cmath>
 
 using namespace KTasks;
@@ -745,6 +750,22 @@ void Application::setWindow(QWindow *window)
     m_window = window;
     if (m_tray && window) {
         m_tray->setAssociatedWindow(window);
+    }
+    if (window) {
+        // Hidden to the tray: the scene graph is torn down (non-persistent), so
+        // reclaim the pixmap cache and hand freed heap back to the OS. The trim
+        // is delayed so it runs after the asynchronous scene-graph teardown.
+        connect(window, &QWindow::visibleChanged, this, [this](bool visible) {
+            if (visible) {
+                return;
+            }
+            QPixmapCache::clear();
+#if defined(__GLIBC__)
+            QTimer::singleShot(1500, this, [] {
+                malloc_trim(0);
+            });
+#endif
+        });
     }
 }
 

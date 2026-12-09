@@ -34,6 +34,10 @@
 #include <QTimer>
 #include <qqml.h>
 
+#if defined(__GLIBC__)
+#include <malloc.h>
+#endif
+
 #ifndef KTASKS_VERSION
 #define KTASKS_VERSION "1.0.0"
 #endif
@@ -127,6 +131,14 @@ static void migrateLegacyAfazerData(const QString &newDataDir)
 
 int main(int argc, char *argv[])
 {
+#if defined(__GLIBC__)
+    // KTasks spends most of its life hidden in the tray. glibc's default
+    // per-thread arenas (up to 8×CPUs) fragment memory badly in a long-running
+    // multi-threaded Qt app, so cap them and let a modest trim threshold return
+    // freed memory to the OS instead of hoarding it at the top of the heap.
+    mallopt(M_ARENA_MAX, 2);
+    mallopt(M_TRIM_THRESHOLD, 128 * 1024);
+#endif
 #ifdef Q_OS_WIN
     KIconTheme::initTheme();
 #endif
@@ -241,6 +253,12 @@ int main(int argc, char *argv[])
         return 1;
     }
     auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());
+    if (window) {
+        // When the window is hidden to the tray, drop its scene graph and GPU
+        // resources instead of keeping them resident; they are rebuilt on show.
+        window->setPersistentSceneGraph(false);
+        window->setPersistentGraphics(false);
+    }
     application.setWindow(window);
     if (window && !application.startHidden()) {
         window->show();
