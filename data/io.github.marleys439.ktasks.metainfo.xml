@@ -39,6 +39,12 @@
     <binary>ktasks</binary>
   </provides>
   <releases>
+    <release version="1.2.2" date="2026-12-09">
+      <description>
+        <p>The Home screen gains a tidy welcome banner (avatar, greeting and date) above Today's Routine.</p>
+        <p>Lower memory use: memory allocator arenas are capped, the window's scene graph and GPU resources are released while it sits in the tray, and freed memory is returned to the system — so KTasks stays lean when running in the background.</p>
+      </description>
+    </release>
     <release version="1.2.1" date="2026-12-09">
       <description>
         <p>Simpler Home screen: it now shows only Today's Routine, filling the whole view. The weather panel and the other dashboard cards were removed to reduce clutter.</p>
