@@ -169,7 +169,7 @@ StatefulApp.StatefulWindow {
                 hoverEnabled: true
                 icon.name: "help-about-symbolic"
                 icon.color: Kirigami.Theme.textColor
-                Accessible.name: i18nc("@action:button", "About Summary")
+                Accessible.name: i18nc("@action:button", "About the Home screen")
                 onHoveredChanged: summaryHelpPopup.syncVisibility()
                 onClicked: summaryHelpPopup.visible ? summaryHelpPopup.close() : summaryHelpPopup.open()
 
@@ -245,7 +245,7 @@ StatefulApp.StatefulWindow {
                                 QQC2.Label {
                                     Layout.fillWidth: true
                                     font.bold: true
-                                    text: i18nc("@title", "How the Summary Screen Works")
+                                    text: i18nc("@title", "How the Home Screen Works")
                                     wrapMode: Text.Wrap
                                 }
                             }
@@ -254,7 +254,7 @@ StatefulApp.StatefulWindow {
                                 Layout.fillWidth: true
                                 font: Kirigami.Theme.smallFont
                                 wrapMode: Text.Wrap
-                                text: i18nc("summary guide body", "• Overview & KPIs: daily progress combines tasks finished today and your routine blocks. Click any KPI card to jump straight to that view.\n• Weather: updates automatically every hour with a 10-day scrollable strip. Configure your city inside Settings.\n• Priorities & Journal: finish top urgent/important tasks, launch Pomodoro execution, or open today's Markdown journal page.\n• Routine vs. External Agenda: Routine tracks your recurring daily habits (synced optionally with Nextcloud). External Agenda displays read-only appointments from KOrganizer (Google Calendar, Birthdays, local .ics files), highlights schedule conflicts, and lets you create a prep task or start Pomodoro for an appointment.")
+                                text: i18nc("summary guide body", "• Today's Routine: your recurring daily habits and planned time blocks for today, optionally synced with Nextcloud. Tick a block to mark it done.\n• Next Up: the spotlight at the top highlights your current or upcoming block, free windows, and any overlap with an external appointment.\n• Blocks synced from an external calendar (Nextcloud/KOrganizer) are reminded by your system calendar, so KTasks stays silent for them to avoid duplicate notifications.\n• Use New Task to capture anything quickly, or Refresh to sync and rebuild the view.")
                             }
                         }
                     }

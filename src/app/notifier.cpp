@@ -162,6 +162,13 @@ QList<Notifier::RoutineDue> Notifier::pendingRoutines(const QDateTime &now, QDat
         if (!RoutineManager::matchesDate(b, today)) {
             continue;
         }
+        // Blocks synced from an external CalDAV calendar (e.g. Nextcloud "rotina",
+        // also configured in KOrganizer/Plasma PIM) are already reminded by the
+        // system calendar, so KTasks stays silent for them to avoid a duplicate
+        // notification at the same time. Local KTasks-only blocks still notify.
+        if (b.syncAccountId != 0) {
+            continue;
+        }
         const auto st = todayLogs.value(b.id, RoutineLogStatus::Pending);
         if (st != RoutineLogStatus::Pending) {
             continue;
