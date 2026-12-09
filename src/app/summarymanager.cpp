@@ -63,15 +63,10 @@ SummaryManager::SummaryManager(TaskStore *store, RoutineManager *routine, Analyt
     connect(m_settings, &Settings::extraIcsPathsChanged, this, &SummaryManager::markDirtyOrRebuild);
     connect(m_settings, &Settings::profileNameChanged, this, &SummaryManager::markDirtyOrRebuild);
 
-    // Refresh weather every 1 hour automatically while the app runs
+    // Weather was removed from the Home/Summary screen, so the hourly network
+    // refresh is intentionally left disabled (no timer started).
     m_weatherTimer.setInterval(60 * 60 * 1000);
     m_weatherTimer.setTimerType(Qt::VeryCoarseTimer);
-    connect(&m_weatherTimer, &QTimer::timeout, this, [this] {
-        refreshWeather(true);
-    });
-    if (!QStandardPaths::isTestModeEnabled()) {
-        m_weatherTimer.start();
-    }
 }
 
 SummaryManager::~SummaryManager() = default;
@@ -101,7 +96,6 @@ void SummaryManager::setActive(bool active)
         if (m_dirty) {
             rebuildInternal(true, false);
         }
-        refreshWeather(false);
     } else {
         m_priorityTasks.clear();
         m_priorityTasks.squeeze();
@@ -146,7 +140,6 @@ QVariantList SummaryManager::topInsights() const { ensureFresh(); return m_topIn
 void SummaryManager::refresh()
 {
     rebuildInternal(true, true);
-    refreshWeather(true);
 }
 
 static QString userDisplayName(const Settings *settings)

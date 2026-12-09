@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(ktasks VERSION 1.2.0 LANGUAGES CXX)
+project(ktasks VERSION 1.2.1 LANGUAGES CXX)
 
 set(QT_MIN_VERSION "6.6.0")
 set(KF_MIN_VERSION "6.5.0")

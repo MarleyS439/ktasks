@@ -6906,3 +6906,33 @@ msgstr "Tocar um som ao concluir uma tarefa"
 msgctxt "@info"
 msgid "A short chime when you tick off a task."
 msgstr "Um toque curto quando você marca uma tarefa como concluída."
+
+#, kde-format
+msgctxt "@title"
+msgid "Today's Routine"
+msgstr "Minha Rotina Hoje"
+
+#, kde-format
+msgctxt "routine count"
+msgid "%1 blocks"
+msgstr "%1 blocos"
+
+#, kde-format
+msgctxt "schedule conflict note"
+msgid "Schedule overlap detected with an external appointment."
+msgstr "Sobreposição de horário detectada com um compromisso externo."
+
+#, kde-format
+msgctxt "@title"
+msgid "How the Home Screen Works"
+msgstr "Como funciona a tela inicial"
+
+#, kde-format
+msgctxt "@action:button"
+msgid "About the Home screen"
+msgstr "Sobre a tela inicial"
+
+#, kde-format
+msgctxt "summary guide body"
+msgid "• Today's Routine: your recurring daily habits and planned time blocks for today, optionally synced with Nextcloud. Tick a block to mark it done.\n• Next Up: the spotlight at the top highlights your current or upcoming block, free windows, and any overlap with an external appointment.\n• Blocks synced from an external calendar (Nextcloud/KOrganizer) are reminded by your system calendar, so KTasks stays silent for them to avoid duplicate notifications.\n• Use New Task to capture anything quickly, or Refresh to sync and rebuild the view."
+msgstr "• Minha Rotina Hoje: seus hábitos diários recorrentes e os blocos de horário planejados para hoje, opcionalmente sincronizados com o Nextcloud. Marque um bloco para concluí-lo.\n• A Seguir: o destaque no topo mostra o bloco atual ou o próximo, janelas livres e qualquer sobreposição com um compromisso externo.\n• Blocos sincronizados de um calendário externo (Nextcloud/KOrganizer) são lembrados pelo seu calendário do sistema, então o KTasks fica em silêncio para eles e evita notificações duplicadas.\n• Use Nova Tarefa para capturar algo rapidamente, ou Atualizar para sincronizar e reconstruir a tela."

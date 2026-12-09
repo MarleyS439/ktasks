@@ -39,6 +39,12 @@
     <binary>ktasks</binary>
   </provides>
   <releases>
+    <release version="1.2.1" date="2026-12-09">
+      <description>
+        <p>Simpler Home screen: it now shows only Today's Routine, filling the whole view. The weather panel and the other dashboard cards were removed to reduce clutter.</p>
+        <p>No more duplicate reminders: routine blocks synced from an external calendar (Nextcloud / KOrganizer) are no longer notified by KTasks, since the system calendar already reminds you. Blocks that live only in KTasks still notify as before.</p>
+      </description>
+    </release>
     <release version="1.2.0" date="2026-12-05">
       <description>
         <p>New license: KTasks is now proprietary software, free to download and use, but not to modify or redistribute. Versions up to 1.1.6 remain under the GPL-3.0-or-later.</p>
