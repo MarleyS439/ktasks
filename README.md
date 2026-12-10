@@ -23,8 +23,8 @@
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/summary.png" width="48%" alt="KTasks Summary Dashboard" />
-  <img src="docs/screenshots/matrix.png" width="48%" alt="KTasks Eisenhower Priority Matrix" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/summary-dark.png" /><img src="docs/screenshots/summary.png" width="48%" alt="KTasks Summary Dashboard" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/matrix-dark.png" /><img src="docs/screenshots/matrix.png" width="48%" alt="KTasks Eisenhower Priority Matrix" /></picture>
 </p>
 
 ## Features
