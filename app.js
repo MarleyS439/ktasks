@@ -165,12 +165,18 @@
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   }
 
+  function updatePreview() {
+    const base = currentScreen === "summary" ? "summary" : "matrix";
+    previewImg.src = "assets/" + base + (resolvedDark() ? "-dark" : "") + ".png";
+  }
+
   function syncThemeUI() {
     const isDark = resolvedDark();
     sunIcon.style.display = isDark ? "block" : "none";
     moonIcon.style.display = isDark ? "none" : "block";
     const dict = strings[currentLang];
     themeLabel.textContent = isDark ? dict.themeLight : dict.themeDark;
+    updatePreview();
   }
 
   function applyLang(lang) {
@@ -211,7 +217,7 @@
         b.classList.toggle("active", active);
         b.setAttribute("aria-selected", active ? "true" : "false");
       });
-      previewImg.src = currentScreen === "summary" ? "assets/summary.png" : "assets/matrix.png";
+      updatePreview();
       windowTitle.textContent = currentScreen === "summary" ? strings[currentLang].winSummary : strings[currentLang].winMatrix;
     });
   });
